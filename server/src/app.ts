@@ -1,6 +1,9 @@
 import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/authRoutes";
+import companyRoutes from "./routes/companyRoutes";
+import jobRoutes from "./routes/jobRoutes";
+import recruiterRoutes from "./routes/recruiterRoutes";
 
 const app = express();
 
@@ -11,5 +14,8 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", message: "Job Portal API is running" });
 });
 app.use("/api/auth", authRoutes);
+app.use("/api/company", companyRoutes);
+app.use("/api/jobs", jobRoutes);
+app.use("/api/recruiter", recruiterRoutes);
 
 export default app;
