@@ -4,6 +4,7 @@ import Application from "../models/Application";
 import Job from "../models/Job";
 import { AuthRequest } from "../middleware/authMiddleware";
 import { applySchema, statusSchema } from "../validators/applicationValidator";
+import CandidateProfile from "../models/CandidateProfile";
 
 const formatErrors = (issues: { path: PropertyKey[]; message: string }[]) =>
   issues.map((i) => `${i.path.join(".")}: ${i.message}`);
@@ -35,8 +36,16 @@ export const applyToJob = async (req: AuthRequest, res: Response) => {
       return res.status(400).json({ message: "The application deadline has passed" });
     }
 
+        const profile = await CandidateProfile.findOne({ user: req.user!.id });
+    const resumeUrl = parsed.data.resumeUrl ?? profile?.resumeUrl;
+
+    if (!resumeUrl) {
+      return res.status(400).json({ message: "Upload your resume before applying" });
+    }
+
     const application = await Application.create({
       ...parsed.data,
+      resumeUrl,
       job: job._id,
       candidate: req.user!.id,
     });

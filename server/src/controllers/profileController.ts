@@ -2,6 +2,7 @@ import { Response } from "express";
 import CandidateProfile from "../models/CandidateProfile";
 import { AuthRequest } from "../middleware/authMiddleware";
 import { profileSchema } from "../validators/profileValidator";
+import { uploadBuffer } from "../utils/uploadToCloudinary";
 
 export const getMyProfile = async (req: AuthRequest, res: Response) => {
   try {
@@ -33,5 +34,29 @@ export const updateMyProfile = async (req: AuthRequest, res: Response) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server error" });
+  }
+};
+
+
+export const uploadResume = async (req: AuthRequest, res: Response) => {
+  if (!req.file) {
+    return res
+      .status(400)
+      .json({ message: "Please attach a PDF in the 'resume' field" });
+  }
+
+  try {
+    const result = await uploadBuffer(req.file.buffer, "job-portal/resumes");
+
+    const profile = await CandidateProfile.findOneAndUpdate(
+      { user: req.user!.id },
+      { resumeUrl: result.secure_url },
+      { new: true, upsert: true, setDefaultsOnInsert: true }
+    );
+
+    res.json({ message: "Resume uploaded", resumeUrl: profile.resumeUrl });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Resume upload failed" });
   }
 };
