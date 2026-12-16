@@ -5,6 +5,7 @@ import companyRoutes from "./routes/companyRoutes";
 import jobRoutes from "./routes/jobRoutes";
 import recruiterRoutes from "./routes/recruiterRoutes";
 import applicationRoutes from "./routes/applicationRoutes";
+import candidateRoutes from "./routes/candidateRoutes";
 
 const app = express();
 
@@ -19,5 +20,6 @@ app.use("/api/company", companyRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/recruiter", recruiterRoutes);
 app.use("/api", applicationRoutes);
+app.use("/api/candidate", candidateRoutes);
 
 export default app;
