@@ -46,3 +46,44 @@ export interface JobsResponse {
   pages: number;
   total: number;
 }
+
+export interface Education {
+  degree: string;
+  institute: string;
+  year?: number;
+}
+
+export interface Experience {
+  title: string;
+  company: string;
+  years?: number;
+}
+
+export interface CandidateProfile {
+  phone?: string;
+  location?: string;
+  headline?: string;
+  skills: string[];
+  education: Education[];
+  experience: Experience[];
+  resumeUrl?: string;
+}
+
+export type ApplicationStatus = "applied" | "shortlisted" | "rejected" | "hired";
+
+export interface Application {
+  _id: string;
+  // job is null if the recruiter deleted it after the candidate applied
+  job: {
+    _id: string;
+    title: string;
+    location: string;
+    jobType: JobType;
+    status: "open" | "closed";
+    company?: { name: string; logoUrl?: string };
+  } | null;
+  coverLetter?: string;
+  resumeUrl?: string;
+  status: ApplicationStatus;
+  createdAt: string;
+}

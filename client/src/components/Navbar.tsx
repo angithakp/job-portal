@@ -10,6 +10,8 @@ export default function Navbar() {
     navigate("/login");
   };
 
+  const linkClass = "text-slate-700 hover:text-indigo-600";
+
   return (
     <nav className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
@@ -20,9 +22,19 @@ export default function Navbar() {
         <div className="flex items-center gap-4 text-sm">
           {user ? (
             <>
-              <Link to="/dashboard" className="text-slate-700 hover:text-indigo-600">
+              <Link to="/dashboard" className={linkClass}>
                 Dashboard
               </Link>
+              {user.role === "candidate" && (
+                <>
+                  <Link to="/applications" className={linkClass}>
+                    My applications
+                  </Link>
+                  <Link to="/profile" className={linkClass}>
+                    Profile
+                  </Link>
+                </>
+              )}
               <span className="text-slate-500">
                 {user.name} ({user.role})
               </span>
@@ -35,7 +47,7 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/login" className="text-slate-700 hover:text-indigo-600">
+              <Link to="/login" className={linkClass}>
                 Login
               </Link>
               <Link

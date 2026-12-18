@@ -14,7 +14,10 @@ export default function JobDetails() {
   const [error, setError] = useState("");
   const [coverLetter, setCoverLetter] = useState("");
   const [applying, setApplying] = useState(false);
-  const [applyMessage, setApplyMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [applyMessage, setApplyMessage] = useState<{
+    ok: boolean;
+    text: string;
+  } | null>(null);
 
   useEffect(() => {
     api
@@ -37,9 +40,12 @@ export default function JobDetails() {
     }
   };
 
-  if (loading) return <p className="p-8 text-center text-slate-500">Loading...</p>;
+  if (loading)
+    return <p className="p-8 text-center text-slate-500">Loading...</p>;
   if (error || !job) {
-    return <p className="p-8 text-center text-red-600">{error || "Job not found"}</p>;
+    return (
+      <p className="p-8 text-center text-red-600">{error || "Job not found"}</p>
+    );
   }
 
   const salary = formatSalary(job.salaryMin, job.salaryMax);
@@ -62,7 +68,8 @@ export default function JobDetails() {
         </div>
 
         <p className="mt-3 text-sm text-slate-500">
-          {job.location} · <span className="capitalize">{job.experienceLevel}</span>
+          {job.location} ·{" "}
+          <span className="capitalize">{job.experienceLevel}</span>
           {salary && <> · {salary}</>}
         </p>
         <p className="mt-1 text-xs text-slate-400">
@@ -71,14 +78,19 @@ export default function JobDetails() {
         </p>
 
         <h2 className="mt-6 font-semibold text-slate-900">About the role</h2>
-        <p className="mt-2 whitespace-pre-line text-slate-700">{job.description}</p>
+        <p className="mt-2 whitespace-pre-line text-slate-700">
+          {job.description}
+        </p>
 
         {job.skills.length > 0 && (
           <>
             <h2 className="mt-6 font-semibold text-slate-900">Skills</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               {job.skills.map((skill) => (
-                <span key={skill} className="rounded-md bg-slate-100 px-2 py-1 text-sm text-slate-700">
+                <span
+                  key={skill}
+                  className="rounded-md bg-slate-100 px-2 py-1 text-sm text-slate-700"
+                >
                   {skill}
                 </span>
               ))}
@@ -86,7 +98,9 @@ export default function JobDetails() {
           </>
         )}
 
-        <h2 className="mt-6 font-semibold text-slate-900">About {job.company?.name}</h2>
+        <h2 className="mt-6 font-semibold text-slate-900">
+          About {job.company?.name}
+        </h2>
         <p className="mt-2 text-slate-700">{job.company?.description}</p>
         {job.company?.website && (
           <a
@@ -109,11 +123,16 @@ export default function JobDetails() {
             as a candidate to apply for this job.
           </p>
         ) : user.role !== "candidate" ? (
-          <p className="text-slate-500">Only candidate accounts can apply for jobs.</p>
+          <p className="text-slate-500">
+            Only candidate accounts can apply for jobs.
+          </p>
         ) : (
           <>
             <h2 className="font-semibold text-slate-900">Apply for this job</h2>
-            <label htmlFor="coverLetter" className="mt-3 block text-sm text-slate-600">
+            <label
+              htmlFor="coverLetter"
+              className="mt-3 block text-sm text-slate-600"
+            >
               Cover letter (optional)
             </label>
             <textarea
@@ -133,13 +152,26 @@ export default function JobDetails() {
               {applying ? "Submitting..." : "Apply now"}
             </button>
             {applyMessage && (
-              <p
+              <div
                 className={`mt-3 rounded-lg px-3 py-2 text-sm ${
-                  applyMessage.ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-600"
+                  applyMessage.ok
+                    ? "bg-green-50 text-green-700"
+                    : "bg-red-50 text-red-600"
                 }`}
               >
-                {applyMessage.text}
-              </p>
+                {applyMessage.text}{" "}
+                {applyMessage.ok && (
+                  <Link to="/applications" className="font-medium underline">
+                    View my applications
+                  </Link>
+                )}
+                {!applyMessage.ok &&
+                  applyMessage.text.toLowerCase().includes("resume") && (
+                    <Link to="/profile" className="font-medium underline">
+                      Go to my profile
+                    </Link>
+                  )}
+              </div>
             )}
           </>
         )}

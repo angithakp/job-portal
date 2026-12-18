@@ -6,6 +6,8 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import JobDetails from "./pages/JobDetails";
+import Profile from "./pages/Profile";
+import MyApplications from "./pages/MyApplications";
 
 function App() {
   return (
@@ -24,6 +26,22 @@ function App() {
           }
         />
         <Route path="/jobs/:id" element={<JobDetails />} />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute roles={["candidate"]}>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/applications"
+          element={
+            <ProtectedRoute roles={["candidate"]}>
+              <MyApplications />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </div>
   );
