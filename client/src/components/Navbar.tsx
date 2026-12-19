@@ -35,6 +35,19 @@ export default function Navbar() {
                   </Link>
                 </>
               )}
+              {user.role === "recruiter" && (
+                <>
+                  <Link to="/recruiter/jobs" className={linkClass}>
+                    My jobs
+                  </Link>
+                  <Link to="/recruiter/jobs/new" className={linkClass}>
+                    Post a job
+                  </Link>
+                  <Link to="/company" className={linkClass}>
+                    Company
+                  </Link>
+                </>
+              )}
               <span className="text-slate-500">
                 {user.name} ({user.role})
               </span>

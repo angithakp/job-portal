@@ -87,3 +87,23 @@ export interface Application {
   status: ApplicationStatus;
   createdAt: string;
 }
+
+
+// The recruiter's job list returns company as an id, not a full object
+export type MyJob = Omit<Job, "company"> & { company: string };
+
+export interface Applicant {
+  _id: string;
+  // null if the candidate's account was removed
+  candidate: { _id: string; name: string; email: string } | null;
+  coverLetter?: string;
+  resumeUrl?: string;
+  status: ApplicationStatus;
+  createdAt: string;
+}
+
+export interface ApplicantsResponse {
+  job: { id: string; title: string };
+  total: number;
+  applicants: Applicant[];
+}

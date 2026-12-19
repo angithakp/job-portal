@@ -8,6 +8,10 @@ import Dashboard from "./pages/Dashboard";
 import JobDetails from "./pages/JobDetails";
 import Profile from "./pages/Profile";
 import MyApplications from "./pages/MyApplications";
+import CompanyProfile from "./pages/CompanyProfile";
+import MyJobs from "./pages/MyJobs";
+import JobForm from "./pages/JobForm";
+import Applicants from "./pages/Applicants";
 
 function App() {
   return (
@@ -39,6 +43,46 @@ function App() {
           element={
             <ProtectedRoute roles={["candidate"]}>
               <MyApplications />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/company"
+          element={
+            <ProtectedRoute roles={["recruiter"]}>
+              <CompanyProfile />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/recruiter/jobs"
+          element={
+            <ProtectedRoute roles={["recruiter"]}>
+              <MyJobs />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/recruiter/jobs/new"
+          element={
+            <ProtectedRoute roles={["recruiter"]}>
+              <JobForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/recruiter/jobs/:id/edit"
+          element={
+            <ProtectedRoute roles={["recruiter"]}>
+              <JobForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/recruiter/jobs/:id/applicants"
+          element={
+            <ProtectedRoute roles={["recruiter"]}>
+              <Applicants />
             </ProtectedRoute>
           }
         />
