@@ -1,1 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --color-lilac-50: #f6f4ff;
+  --color-lilac-100: #ece9ff;
+  --color-lilac-200: #ddd9fe;
+  --color-lilac-300: #cdc7fb;
+  --color-lilac-400: #b3a9f5;
+  --color-lilac-600: #5b4b9e;
+  --color-ink: #0b1020;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+}

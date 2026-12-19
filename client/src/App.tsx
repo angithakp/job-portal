@@ -12,11 +12,13 @@ import CompanyProfile from "./pages/CompanyProfile";
 import MyJobs from "./pages/MyJobs";
 import JobForm from "./pages/JobForm";
 import Applicants from "./pages/Applicants";
+import Footer from "./components/Footer";
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-lilac-200 text-ink">
       <Navbar />
+      <main className="flex-1">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
@@ -87,6 +89,8 @@ function App() {
           }
         />
       </Routes>
+      </main>
+      <Footer />
     </div>
   );
 }
