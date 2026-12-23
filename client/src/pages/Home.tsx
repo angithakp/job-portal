@@ -4,6 +4,13 @@ import api from "../services/api";
 import { getErrorMessage } from "../services/errors";
 import JobCard from "../components/JobCard";
 import type { JobsResponse } from "../types";
+import JobCardSkeleton from "../components/JobCardSkeleton";
+import CategoryCards from "../components/CategoryCards";
+import type { CategoryFilter } from "../components/CategoryCards";
+import HowItWorks from "../components/HowItWorks";
+import RecruiterCta from "../components/RecruiterCta";
+import Faq from "../components/Faq";
+import { SearchX } from "lucide-react";
 
 const emptyFilters = { keyword: "", location: "", type: "", experience: "" };
 const popularTags = ["React", "Node.js", "TypeScript", "Python", "Django", "MongoDB", "Angular", "Java"];
@@ -78,6 +85,14 @@ export default function Home() {
     setApplied(emptyFilters);
     setPage(1);
   };
+
+  const applyCategory = (filter: CategoryFilter) => {
+  const next = { ...emptyFilters, ...filter };
+  setFilters(next);
+  setApplied(next);
+  setPage(1);
+  scrollToResults();
+};
 
   return (
     <div>
@@ -230,7 +245,11 @@ export default function Home() {
           )}
 
           {loading ? (
-            <p className="mt-10 text-center text-ink/60">Loading jobs...</p>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  {Array.from({ length: 6 }).map((_, i) => (
+    <JobCardSkeleton key={i} />
+  ))}
+</div>
           ) : data && data.jobs.length > 0 ? (
             <>
               <p className="mt-6 text-sm text-ink/60">
@@ -265,10 +284,27 @@ export default function Home() {
               )}
             </>
           ) : (
-            !error && <p className="mt-10 text-center text-ink/60">No jobs match your search.</p>
+            !error && (
+  <div className="mt-10 flex flex-col items-center text-center">
+    <SearchX size={40} className="text-lilac-600" />
+    <p className="mt-3 font-semibold">No jobs match your search</p>
+    <p className="text-sm text-ink/60">Try a different keyword or clear the filters.</p>
+    <button
+      type="button"
+      onClick={handleReset}
+      className="mt-4 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink/85"
+    >
+      Clear filters
+    </button>
+  </div>
+)
           )}
         </div>
       </section>
+      <CategoryCards onSelect={applyCategory} />
+<HowItWorks />
+<RecruiterCta />
+<Faq />
     </div>
   );
 }

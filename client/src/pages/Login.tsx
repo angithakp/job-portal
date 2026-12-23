@@ -3,6 +3,9 @@ import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 import { getErrorMessage } from "../services/errors";
+import AuthLayout from "../components/AuthLayout";
+import PasswordInput from "../components/PasswordInput";
+import { authInputClass } from "../utils/styles";
 
 export default function Login() {
   const { login } = useAuth();
@@ -27,50 +30,57 @@ export default function Login() {
   };
 
   return (
-    <div className="mx-auto mt-12 max-w-md rounded-2xl bg-white ring-1 ring-black/5 p-8 shadow-md">
-      <h1 className="font-display text-3xl font-bold text-ink">Welcome back</h1>
-      <p className="mt-1 text-sm text-ink/60">Log in to your account</p>
-
+    <AuthLayout
+      title="Welcome back"
+      subtitle="Log in to continue to your account"
+      footer={
+        <>
+          No account?{" "}
+          <Link to="/register" className="font-semibold text-ink underline">
+            Register
+          </Link>
+        </>
+      }
+    >
       {error && (
-        <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>
+        <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="mb-1 block text-sm font-medium text-ink/80">Email</label>
+          <label htmlFor="email" className="mb-1 block text-sm font-medium text-ink/80">
+            Email
+          </label>
           <input
+            id="email"
+            name="email"
             type="email"
             required
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-lilac-400 px-3 py-2 outline-none focus:border-ink focus:ring-2 focus:ring-lilac-300"
+            className={authInputClass}
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-ink/80">Password</label>
-          <input
-            type="password"
-            required
+          <label htmlFor="password" className="mb-1 block text-sm font-medium text-ink/80">
+            Password
+          </label>
+          <PasswordInput
+            id="password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border border-lilac-400 px-3 py-2 outline-none focus:border-ink focus:ring-2 focus:ring-lilac-300"
+            onChange={setPassword}
+            autoComplete="current-password"
           />
         </div>
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-lg bg-ink py-2 font-medium text-white hover:bg-ink/85 disabled:opacity-60"
+          className="w-full rounded-lg bg-ink py-2.5 font-semibold text-white transition hover:bg-ink/85 disabled:opacity-60"
         >
           {submitting ? "Logging in..." : "Login"}
         </button>
       </form>
-
-      <p className="mt-4 text-center text-sm text-ink/60">
-        No account?{" "}
-        <Link to="/register" className="font-medium text-lilac-600">
-          Register
-        </Link>
-      </p>
-    </div>
+    </AuthLayout>
   );
 }
