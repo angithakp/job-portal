@@ -36,7 +36,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 bg-lilac-200/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-        <Link to="/" className="font-display text-2xl font-bold text-ink">
+        <Link to="/" className="font-display font-display text-3xl font-bold text-ink">
           Job Portal<span className="text-rose-500">.</span>
         </Link>
 

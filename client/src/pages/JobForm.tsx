@@ -6,8 +6,8 @@ import { getErrorMessage } from "../services/errors";
 import type { ExperienceLevel, Job, JobType } from "../types";
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200";
-const labelClass = "mb-1 block text-sm font-medium text-slate-700";
+  "w-full rounded-lg border border-lilac-400 px-3 py-2 text-sm outline-none focus:border-ink focus:ring-2 focus:ring-lilac-300";
+const labelClass = "mb-1 block text-sm font-medium text-ink/80";
 
 export default function JobForm() {
   const { id } = useParams();
@@ -89,14 +89,14 @@ export default function JobForm() {
     }
   };
 
-  if (loading) return <p className="p-8 text-center text-slate-500">Loading...</p>;
+  if (loading) return <p className="p-8 text-center text-ink/60">Loading...</p>;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <Link to="/recruiter/jobs" className="text-sm text-indigo-600 hover:underline">
+      <Link to="/recruiter/jobs" className="text-sm text-lilac-600 hover:underline">
         ← Back to my jobs
       </Link>
-      <h1 className="mt-3 text-2xl font-bold text-slate-900">
+      <h1 className="mt-3 font-display text-3xl font-bold text-ink">
         {isEdit ? "Edit job" : "Post a job"}
       </h1>
 
@@ -111,7 +111,7 @@ export default function JobForm() {
         </p>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4 rounded-xl bg-white p-6 shadow-sm">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4 rounded-2xl bg-white ring-1 ring-black/5 p-6 shadow-sm">
         <div>
           <label htmlFor="title" className={labelClass}>Job title</label>
           <input
@@ -252,7 +252,7 @@ export default function JobForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-indigo-600 px-6 py-2 font-medium text-white hover:bg-indigo-500 disabled:opacity-60"
+          className="rounded-lg bg-ink px-6 py-2 font-medium text-white hover:bg-ink/85 disabled:opacity-60"
         >
           {submitting ? "Saving..." : isEdit ? "Save changes" : "Post job"}
         </button>

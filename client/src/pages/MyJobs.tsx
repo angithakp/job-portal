@@ -51,18 +51,18 @@ export default function MyJobs() {
     }
   };
 
-  if (loading) return <p className="p-8 text-center text-slate-500">Loading...</p>;
+  if (loading) return <p className="p-8 text-center text-ink/60">Loading...</p>;
 
   const buttonClass =
-    "rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50";
+    "rounded-lg border border-lilac-400 px-3 py-1.5 text-sm text-ink/80 hover:bg-slate-50 disabled:opacity-50";
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">My jobs</h1>
+        <h1 className="font-display text-3xl font-bold text-ink">My jobs</h1>
         <Link
           to="/recruiter/jobs/new"
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+          className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-ink/85"
         >
           + Post a job
         </Link>
@@ -73,23 +73,23 @@ export default function MyJobs() {
       )}
 
       {!error && jobs.length === 0 && (
-        <p className="mt-6 text-slate-500">You haven't posted any jobs yet.</p>
+        <p className="mt-6 text-ink/60">You haven't posted any jobs yet.</p>
       )}
 
       <div className="mt-6 space-y-3">
         {jobs.map((job) => {
           const salary = formatSalary(job.salaryMin, job.salaryMax);
           return (
-            <div key={job._id} className="rounded-xl bg-white p-5 shadow-sm">
+            <div key={job._id} className="rounded-2xl bg-white ring-1 ring-black/5 p-5 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-semibold text-slate-900">{job.title}</h2>
-                  <p className="text-sm text-slate-500">
+                  <h2 className="text-lg font-semibold text-ink">{job.title}</h2>
+                  <p className="text-sm text-ink/60">
                     {job.location} · <span className="capitalize">{job.jobType}</span> ·{" "}
                     <span className="capitalize">{job.experienceLevel}</span>
                     {salary && <> · {salary}</>}
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-ink/50">
                     Posted {formatDate(job.createdAt)}
                     {job.deadline && <> · Apply by {formatDate(job.deadline)}</>}
                   </p>
@@ -98,7 +98,7 @@ export default function MyJobs() {
                   className={`rounded-full px-3 py-1 text-xs font-medium capitalize ${
                     job.status === "open"
                       ? "bg-green-50 text-green-700"
-                      : "bg-slate-100 text-slate-600"
+                      : "bg-slate-100 text-ink/70"
                   }`}
                 >
                   {job.status}

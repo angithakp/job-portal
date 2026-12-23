@@ -50,19 +50,19 @@ export default function Applicants() {
     }
   };
 
-  if (loading) return <p className="p-8 text-center text-slate-500">Loading...</p>;
+  if (loading) return <p className="p-8 text-center text-ink/60">Loading...</p>;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Link to="/recruiter/jobs" className="text-sm text-indigo-600 hover:underline">
+      <Link to="/recruiter/jobs" className="text-sm text-lilac-600 hover:underline">
         ← Back to my jobs
       </Link>
 
-      <h1 className="mt-3 text-2xl font-bold text-slate-900">
+      <h1 className="mt-3 font-display text-3xl font-bold text-ink">
         Applicants{data ? `: ${data.job.title}` : ""}
       </h1>
       {data && (
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-ink/60">
           {data.total} applicant{data.total === 1 ? "" : "s"}
         </p>
       )}
@@ -72,19 +72,19 @@ export default function Applicants() {
       )}
 
       {data && data.applicants.length === 0 && (
-        <p className="mt-6 text-slate-500">No one has applied yet.</p>
+        <p className="mt-6 text-ink/60">No one has applied yet.</p>
       )}
 
       <div className="mt-6 space-y-3">
         {data?.applicants.map((app) => (
-          <div key={app._id} className="rounded-xl bg-white p-5 shadow-sm">
+          <div key={app._id} className="rounded-2xl bg-white ring-1 ring-black/5 p-5 shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="font-semibold text-slate-900">
+                <h2 className="font-semibold text-ink">
                   {app.candidate?.name ?? "Deleted user"}
                 </h2>
-                {app.candidate && <p className="text-sm text-slate-500">{app.candidate.email}</p>}
-                <p className="mt-1 text-xs text-slate-400">
+                {app.candidate && <p className="text-sm text-ink/60">{app.candidate.email}</p>}
+                <p className="mt-1 text-xs text-ink/50">
                   Applied on {formatDate(app.createdAt)}
                 </p>
               </div>
@@ -92,7 +92,7 @@ export default function Applicants() {
             </div>
 
             {app.coverLetter && (
-              <p className="mt-3 whitespace-pre-line rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+              <p className="mt-3 whitespace-pre-line rounded-lg bg-slate-50 p-3 text-sm text-ink/80">
                 {app.coverLetter}
               </p>
             )}
@@ -103,16 +103,16 @@ export default function Applicants() {
                   href={app.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm font-medium text-indigo-600 hover:underline"
+                  className="text-sm font-medium text-lilac-600 hover:underline"
                 >
                   View resume
                 </a>
               ) : (
-                <span className="text-sm text-slate-400">No resume attached</span>
+                <span className="text-sm text-ink/50">No resume attached</span>
               )}
 
               <div className="flex items-center gap-2">
-                <label htmlFor={`status-${app._id}`} className="text-sm text-slate-600">
+                <label htmlFor={`status-${app._id}`} className="text-sm text-ink/70">
                   Status
                 </label>
                 <select
@@ -121,7 +121,7 @@ export default function Applicants() {
                   value={app.status}
                   disabled={updatingId === app._id}
                   onChange={(e) => changeStatus(app._id, e)}
-                  className="rounded-lg border border-slate-300 px-2 py-1 text-sm capitalize disabled:opacity-50"
+                  className="rounded-lg border border-lilac-400 px-2 py-1 text-sm capitalize disabled:opacity-50"
                 >
                   {statuses.map((s) => (
                     <option key={s} value={s}>

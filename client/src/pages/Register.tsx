@@ -31,12 +31,12 @@ export default function Register() {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200";
+    "w-full rounded-lg border border-lilac-400 px-3 py-2 outline-none focus:border-ink focus:ring-2 focus:ring-lilac-300";
 
   return (
-    <div className="mx-auto mt-12 max-w-md rounded-xl bg-white p-8 shadow-md">
-      <h1 className="text-2xl font-bold text-slate-900">Create your account</h1>
-      <p className="mt-1 text-sm text-slate-500">Join as a candidate or a recruiter</p>
+    <div className="mx-auto mt-12 max-w-md rounded-2xl bg-white ring-1 ring-black/5 p-8 shadow-md">
+      <h1 className="font-display text-3xl font-bold text-ink">Create your account</h1>
+      <p className="mt-1 text-sm text-ink/60">Join as a candidate or a recruiter</p>
 
       {error && (
         <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>
@@ -44,7 +44,7 @@ export default function Register() {
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Name</label>
+          <label className="mb-1 block text-sm font-medium text-ink/80">Name</label>
           <input
             required
             value={form.name}
@@ -53,7 +53,7 @@ export default function Register() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Email</label>
+          <label className="mb-1 block text-sm font-medium text-ink/80">Email</label>
           <input
             type="email"
             required
@@ -63,7 +63,7 @@ export default function Register() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Password</label>
+          <label className="mb-1 block text-sm font-medium text-ink/80">Password</label>
           <input
             type="password"
             required
@@ -74,7 +74,7 @@ export default function Register() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">I am a</label>
+          <label className="mb-1 block text-sm font-medium text-ink/80">I am a</label>
           <select
             value={form.role}
             onChange={(e) =>
@@ -89,15 +89,15 @@ export default function Register() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-lg bg-indigo-600 py-2 font-medium text-white hover:bg-indigo-500 disabled:opacity-60"
+          className="w-full rounded-lg bg-ink py-2 font-medium text-white hover:bg-ink/85 disabled:opacity-60"
         >
           {submitting ? "Creating account..." : "Register"}
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm text-slate-500">
+      <p className="mt-4 text-center text-sm text-ink/60">
         Already registered?{" "}
-        <Link to="/login" className="font-medium text-indigo-600">
+        <Link to="/login" className="font-medium text-lilac-600">
           Login
         </Link>
       </p>

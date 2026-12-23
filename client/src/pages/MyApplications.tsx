@@ -19,20 +19,20 @@ export default function MyApplications() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p className="p-8 text-center text-slate-500">Loading...</p>;
+  if (loading) return <p className="p-8 text-center text-ink/60">Loading...</p>;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900">My applications</h1>
+      <h1 className="font-display text-3xl font-bold text-ink">My applications</h1>
 
       {error && (
         <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>
       )}
 
       {!error && applications.length === 0 && (
-        <p className="mt-6 text-slate-500">
+        <p className="mt-6 text-ink/60">
           You haven't applied to any jobs yet.{" "}
-          <Link to="/" className="font-medium text-indigo-600">
+          <Link to="/" className="font-medium text-lilac-600">
             Browse jobs
           </Link>
         </p>
@@ -40,28 +40,28 @@ export default function MyApplications() {
 
       <div className="mt-6 space-y-3">
         {applications.map((app) => (
-          <div key={app._id} className="rounded-xl bg-white p-5 shadow-sm">
+          <div key={app._id} className="rounded-2xl bg-white ring-1 ring-black/5 p-5 shadow-sm">
             <div className="flex items-start justify-between gap-3">
               <div>
                 {app.job ? (
                   <Link
                     to={`/jobs/${app.job._id}`}
-                    className="text-lg font-semibold text-slate-900 hover:text-indigo-600"
+                    className="text-lg font-semibold text-ink hover:text-lilac-600"
                   >
                     {app.job.title}
                   </Link>
                 ) : (
-                  <p className="text-lg font-semibold text-slate-400">Job no longer available</p>
+                  <p className="text-lg font-semibold text-ink/50">Job no longer available</p>
                 )}
                 {app.job && (
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-ink/70">
                     {app.job.company?.name} · {app.job.location}
                   </p>
                 )}
               </div>
               <StatusBadge status={app.status} />
             </div>
-            <p className="mt-2 text-xs text-slate-400">Applied on {formatDate(app.createdAt)}</p>
+            <p className="mt-2 text-xs text-ink/50">Applied on {formatDate(app.createdAt)}</p>
           </div>
         ))}
       </div>

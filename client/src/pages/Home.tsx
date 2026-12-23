@@ -154,7 +154,7 @@ export default function Home() {
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <h2 className="font-display text-2xl font-bold">Latest jobs</h2>
 
-              <div className="flex w-full flex-col gap-1 rounded-xl bg-white p-1.5 sm:flex-row sm:items-center md:max-w-xl">
+              <div className="flex w-full flex-col gap-1 rounded-2xl bg-white ring-1 ring-black/5 p-1.5 sm:flex-row sm:items-center md:max-w-xl">
                 <input
                   id="keyword"
                   name="keyword"

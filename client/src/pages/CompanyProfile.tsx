@@ -6,8 +6,8 @@ import { getErrorMessage } from "../services/errors";
 import type { Company } from "../types";
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200";
-const labelClass = "mb-1 block text-sm font-medium text-slate-700";
+  "w-full rounded-lg border border-lilac-400 px-3 py-2 text-sm outline-none focus:border-ink focus:ring-2 focus:ring-lilac-300";
+const labelClass = "mb-1 block text-sm font-medium text-ink/80";
 
 export default function CompanyProfile() {
   const [form, setForm] = useState({ name: "", description: "", website: "", location: "" });
@@ -55,12 +55,12 @@ export default function CompanyProfile() {
     }
   };
 
-  if (loading) return <p className="p-8 text-center text-slate-500">Loading...</p>;
+  if (loading) return <p className="p-8 text-center text-ink/60">Loading...</p>;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900">Company profile</h1>
-      <p className="mt-1 text-sm text-slate-500">
+      <h1 className="font-display text-3xl font-bold text-ink">Company profile</h1>
+      <p className="mt-1 text-sm text-ink/60">
         {exists
           ? "This is shown to candidates on your job posts."
           : "Create your company profile before posting jobs."}
@@ -76,7 +76,7 @@ export default function CompanyProfile() {
         </p>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4 rounded-xl bg-white p-6 shadow-sm">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4 rounded-2xl bg-white ring-1 ring-black/5 p-6 shadow-sm">
         <div>
           <label htmlFor="name" className={labelClass}>Company name</label>
           <input
@@ -129,7 +129,7 @@ export default function CompanyProfile() {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-indigo-600 px-6 py-2 font-medium text-white hover:bg-indigo-500 disabled:opacity-60"
+          className="rounded-lg bg-ink px-6 py-2 font-medium text-white hover:bg-ink/85 disabled:opacity-60"
         >
           {saving ? "Saving..." : exists ? "Save changes" : "Create company"}
         </button>

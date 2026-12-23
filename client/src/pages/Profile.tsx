@@ -16,8 +16,8 @@ interface ExperienceRow {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200";
-const labelClass = "mb-1 block text-sm font-medium text-slate-700";
+  "w-full rounded-lg border border-lilac-400 px-3 py-2 text-sm outline-none focus:border-ink focus:ring-2 focus:ring-lilac-300";
+const labelClass = "mb-1 block text-sm font-medium text-ink/80";
 const MAX_SIZE = 2 * 1024 * 1024;
 
 export default function Profile() {
@@ -133,11 +133,11 @@ export default function Profile() {
     }
   };
 
-  if (loading) return <p className="p-8 text-center text-slate-500">Loading...</p>;
+  if (loading) return <p className="p-8 text-center text-ink/60">Loading...</p>;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-bold text-slate-900">My profile</h1>
+      <h1 className="font-display text-3xl font-bold text-ink">My profile</h1>
 
       {message && (
         <p
@@ -150,9 +150,9 @@ export default function Profile() {
       )}
 
       {/* Resume */}
-      <section className="mt-6 rounded-xl bg-white p-6 shadow-sm">
-        <h2 className="font-semibold text-slate-900">Resume</h2>
-        <p className="mt-1 text-sm text-slate-500">
+      <section className="mt-6 rounded-2xl bg-white ring-1 ring-black/5 p-6 shadow-sm">
+        <h2 className="font-semibold text-ink">Resume</h2>
+        <p className="mt-1 text-sm text-ink/60">
           PDF only, up to 2 MB. You need a resume to apply for jobs.
         </p>
         {resumeUrl ? (
@@ -160,7 +160,7 @@ export default function Profile() {
             href={resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 inline-block text-sm font-medium text-indigo-600 hover:underline"
+            className="mt-3 inline-block text-sm font-medium text-lilac-600 hover:underline"
           >
             View current resume
           </a>
@@ -170,7 +170,7 @@ export default function Profile() {
         <div className="mt-3">
           <label
             htmlFor="resume"
-            className="inline-block cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-block cursor-pointer rounded-lg border border-lilac-400 px-4 py-2 text-sm font-medium text-ink/80 hover:bg-slate-50"
           >
             {uploading ? "Uploading..." : resumeUrl ? "Replace resume" : "Upload resume"}
           </label>
@@ -188,8 +188,8 @@ export default function Profile() {
 
       <form onSubmit={handleSave} className="mt-6 space-y-6">
         {/* Basic info */}
-        <section className="rounded-xl bg-white p-6 shadow-sm">
-          <h2 className="font-semibold text-slate-900">About you</h2>
+        <section className="rounded-2xl bg-white ring-1 ring-black/5 p-6 shadow-sm">
+          <h2 className="font-semibold text-ink">About you</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             <div>
               <label htmlFor="phone" className={labelClass}>Phone</label>
@@ -238,19 +238,19 @@ export default function Profile() {
         </section>
 
         {/* Education */}
-        <section className="rounded-xl bg-white p-6 shadow-sm">
+        <section className="rounded-2xl bg-white ring-1 ring-black/5 p-6 shadow-sm">
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold text-slate-900">Education</h2>
+            <h2 className="font-semibold text-ink">Education</h2>
             <button
               type="button"
               onClick={() => setEducation([...education, { degree: "", institute: "", year: "" }])}
-              className="text-sm font-medium text-indigo-600"
+              className="text-sm font-medium text-lilac-600"
             >
               + Add
             </button>
           </div>
           {education.length === 0 && (
-            <p className="mt-3 text-sm text-slate-400">No education added</p>
+            <p className="mt-3 text-sm text-ink/50">No education added</p>
           )}
           {education.map((row, i) => (
             <div key={i} className="mt-3 grid gap-3 md:grid-cols-[1fr_1.5fr_90px_auto]">
@@ -291,19 +291,19 @@ export default function Profile() {
         </section>
 
         {/* Experience */}
-        <section className="rounded-xl bg-white p-6 shadow-sm">
+        <section className="rounded-2xl bg-white ring-1 ring-black/5 p-6 shadow-sm">
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold text-slate-900">Experience</h2>
+            <h2 className="font-semibold text-ink">Experience</h2>
             <button
               type="button"
               onClick={() => setExperience([...experience, { title: "", company: "", years: "" }])}
-              className="text-sm font-medium text-indigo-600"
+              className="text-sm font-medium text-lilac-600"
             >
               + Add
             </button>
           </div>
           {experience.length === 0 && (
-            <p className="mt-3 text-sm text-slate-400">No experience added</p>
+            <p className="mt-3 text-sm text-ink/50">No experience added</p>
           )}
           {experience.map((row, i) => (
             <div key={i} className="mt-3 grid gap-3 md:grid-cols-[1fr_1.5fr_90px_auto]">
@@ -348,7 +348,7 @@ export default function Profile() {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-indigo-600 px-6 py-2 font-medium text-white hover:bg-indigo-500 disabled:opacity-60"
+          className="rounded-lg bg-ink px-6 py-2 font-medium text-white hover:bg-ink/85 disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save profile"}
         </button>
