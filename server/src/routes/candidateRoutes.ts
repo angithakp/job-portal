@@ -7,6 +7,7 @@ import {
   updateMyProfile,
   uploadResume,
 } from "../controllers/profileController";
+import { getSavedJobs } from "../controllers/savedJobController";
 
 const router = Router();
 
@@ -14,6 +15,8 @@ router.use(protect, authorize("candidate"));
 
 router.get("/profile", getMyProfile);
 router.put("/profile", updateMyProfile);
+
+router.get("/saved", getSavedJobs);
 
 // Wrap multer so its errors (wrong type, too large) come back as clean JSON
 router.post(

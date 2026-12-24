@@ -28,7 +28,7 @@ export const updateMyProfile = async (req: AuthRequest, res: Response) => {
     const profile = await CandidateProfile.findOneAndUpdate(
       { user: req.user!.id },
       parsed.data,
-      { new: true, upsert: true, setDefaultsOnInsert: true }
+      { returnDocument: "after", upsert: true, setDefaultsOnInsert: true }
     );
     res.json(profile);
   } catch (error) {
@@ -51,7 +51,7 @@ export const uploadResume = async (req: AuthRequest, res: Response) => {
     const profile = await CandidateProfile.findOneAndUpdate(
       { user: req.user!.id },
       { resumeUrl: result.secure_url },
-      { new: true, upsert: true, setDefaultsOnInsert: true }
+      { returnDocument: "after", upsert: true, setDefaultsOnInsert: true }
     );
 
     res.json({ message: "Resume uploaded", resumeUrl: profile.resumeUrl });

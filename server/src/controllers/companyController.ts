@@ -50,7 +50,7 @@ export const updateMyCompany = async (req: AuthRequest, res: Response) => {
     const company = await Company.findOneAndUpdate(
       { owner: req.user!.id },
       parsed.data,
-      { new: true }
+      { returnDocument: "after" }
     );
     if (!company) return res.status(404).json({ message: "No company profile yet" });
     res.json(company);

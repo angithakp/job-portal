@@ -7,10 +7,12 @@ import {
   updateJob,
   deleteJob,
 } from "../controllers/jobController";
+import { getRecruiterStats } from "../controllers/statsController";
 
 const router = Router();
 
 router.use(protect, authorize("recruiter"));
+router.get("/stats", getRecruiterStats);
 
 router.post("/jobs", createJob);
 router.get("/jobs", getMyJobs);
