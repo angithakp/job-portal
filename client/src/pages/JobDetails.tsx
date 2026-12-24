@@ -5,6 +5,7 @@ import { getErrorMessage } from "../services/errors";
 import { useAuth } from "../context/useAuth";
 import type { Job } from "../types";
 import { formatDate, formatSalary } from "../utils/format";
+import SaveButton from "../components/SaveButton";
 
 export default function JobDetails() {
   const { id } = useParams();
@@ -62,9 +63,12 @@ export default function JobDetails() {
             <h1 className="font-display text-3xl font-bold text-ink">{job.title}</h1>
             <p className="text-ink/70">{job.company?.name}</p>
           </div>
+          <div className="flex items-center gap-2">
+  <SaveButton job={job} withLabel />
           <span className="rounded-full bg-lilac-100 px-3 py-1 text-sm font-medium capitalize text-lilac-600">
             {job.jobType}
           </span>
+          </div>
         </div>
 
         <p className="mt-3 text-sm text-ink/60">

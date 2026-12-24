@@ -18,9 +18,11 @@ export default function Navbar() {
   if (user?.role === "candidate") {
     links.push({ to: "/applications", label: "My applications" });
     links.push({ to: "/profile", label: "Profile" });
+    links.push({ to: "/saved", label: "Saved" });
   }
   if (user?.role === "recruiter") {
     links.push({ to: "/recruiter/jobs", label: "My jobs" });
+    links.push({ to: "/recruiter/analytics", label: "Analytics" });
     links.push({ to: "/recruiter/jobs/new", label: "Post a job" });
     links.push({ to: "/company", label: "Company" });
   }

@@ -107,3 +107,10 @@ export interface ApplicantsResponse {
   total: number;
   applicants: Applicant[];
 }
+
+export interface RecruiterStats {
+  totals: { jobs: number; openJobs: number; closedJobs: number; applicants: number };
+  byStatus: Record<ApplicationStatus, number>;
+  perJob: { jobId: string; title: string; status: "open" | "closed"; applicants: number }[];
+  daily: { date: string; count: number }[];
+}
