@@ -2,7 +2,9 @@
 
 A full-stack job portal with candidate and recruiter roles, built with the MERN stack and TypeScript.
 
-**Live demo:** _add link after deployment_
+**Live demo:** https://job-portal-theta-lime.vercel.app
+
+> The API runs on a free Render instance, so the first request after a quiet period can take up to a minute while it wakes up.
 
 ## Features
 
