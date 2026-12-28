@@ -6,6 +6,29 @@ A full-stack job portal with candidate and recruiter roles, built with the MERN 
 
 > The API runs on a free Render instance, so the first request after a quiet period can take up to a minute while it wakes up.
 
+## Demo logins
+
+| Role | Email | Password |
+|---|---|---|
+| Recruiter | demo.recruiter@example.com | Demo@2026 |
+| Candidate | demo.candidate@example.com | Demo@2026 |
+
+These accounts hold sample data only. Please don't upload personal information.
+
+## Screenshots
+
+| Home | Job details |
+|---|---|
+| ![Home](screenshots/home.png) | ![Job details](screenshots/job-details.png) |
+
+| Kanban board | Analytics |
+|---|---|
+| ![Kanban](screenshots/kanban.png) | ![Analytics](screenshots/analytics.png) |
+
+| My applications | Mobile |
+|---|---|
+| ![Applications](screenshots/applications.png) | ![Mobile home](screenshots/mobile-home.png) ![Mobile jobs](screenshots/mobile-jobs.png) |
+
 ## Features
 
 **Candidates**
